@@ -262,6 +262,39 @@ Mac и Windows — **не мини-браузеры**, а компаньоны �
 
 ---
 
+## Стек
+
+| Слой | Технологии |
+|------|------------|
+| **Web** | Nuxt 4 · Vue 3 · TypeScript · Pinia · Tailwind CSS 4 · Zod · Editor.js · Vite PWA |
+| **UI / monorepo** | pnpm · Turborepo · `@wik/ui` · `@wik/shared` |
+| **Admin** | Nuxt · Vue · тот же UI-kit |
+| **API** | Go · chi · WebSocket · JWT / cookie sessions · golang-migrate |
+| **Данные** | PostgreSQL · Redis · Kafka |
+| **Медиа** | Отдельный image-service (Go) · загрузка изображений/видео |
+| **Realtime** | Redis Pub/Sub · presence · live-комментарии · уведомления |
+| **Push** | Web Push · FCM (Android) · APNs (iOS) |
+| **Android** | Kotlin · Jetpack Compose · Hilt · Firebase |
+| **iOS** | Swift · SwiftUI |
+| **Mac** | Swift · SwiftUI · MenuBarExtra |
+| **Windows** | Electron · TypeScript · NSIS |
+| **Платежи** | Robokassa · YooKassa · Selfwork · PayAnyway |
+| **OAuth** | Яндекс ID · VK ID |
+
+```text
+Клиенты          Web (Nuxt/Vue) · PWA · Android · iOS · Mac · Windows
+       │
+       ▼
+API / WS         Go · chi · WebSocket
+       │
+       ├── PostgreSQL
+       ├── Redis (кэш · сессии · presence · pub/sub)
+       ├── Kafka (очереди / воркеры)
+       └── Image service (Go)
+```
+
+---
+
 ## Для кого
 
 - **Авторам и медиа** — своя площадка, редактор и монетизация  
